@@ -20,3 +20,13 @@ python3 -m http.server 8080 --bind 127.0.0.1
 - `index.html` — 画面シェル
 - `assets/style.css` — オフィス吹き出しUI
 - `assets/game.js` — 通常／ブラックモードのゲームロジック
+
+## 公開URL（GitHub Pages）
+
+設定後のプレイURL:
+
+https://chihomi080119-rgb.github.io/boss-gaze-dodge/
+
+Pages ソース: GitHub Actions（`.github/workflows/pages.yml`）または `main` / （ルート）。
+プライベートリポジトリの無料枠では Pages が使えないため、公開（public）化が必要。
+
