@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="進捗どう？を30秒よけろ。——社内あるある回避ゲー『上司の視線避け』" />
+  <title>上司の視線避け — 進捗は、あとで</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div id="app" class="app" data-mode="normal">
+    <div class="office-bg" aria-hidden="true">
+      <div class="blinds"></div>
+      <div class="desk-band"></div>
+      <div class="monitor-glow"></div>
+    </div>
+
+    <header class="hud" id="hud" hidden>
+      <div class="hud-block">
+        <span class="hud-label">残り</span>
+        <span class="hud-value" id="timer">30.0</span>
+      </div>
+      <div class="hud-block hud-center">
+        <span class="mode-chip" id="modeChip">通常</span>
+      </div>
+      <div class="hud-block hud-right">
+        <span class="hud-label">回避</span>
+        <span class="hud-value" id="dodged">0</span>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <div id="player" class="player" aria-hidden="true">
+        <div class="player-body"></div>
+        <div class="player-chair"></div>
+        <div class="player-label">自分</div>
+      </div>
+    </main>
+
+    <div class="touch-controls" id="touchControls" hidden>
+      <button type="button" class="touch-btn" id="btnLeft" aria-label="左へ移動">◀</button>
+      <button type="button" class="touch-btn" id="btnRight" aria-label="右へ移動">▶</button>
+    </div>
+
+    <section class="panel title-panel" id="titlePanel">
+      <p class="eyebrow">社内あるある回避ゲー</p>
+      <h1 class="title">上司の視線避け</h1>
+      <p class="tagline">進捗は、あとで</p>
+      <p class="howto">左右に動いて「進捗どう？」をよけ、30秒生き残ろう。</p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btnStart">はじめる</button>
+        <button type="button" class="btn ghost" id="btnBlack" hidden>ブラックモード</button>
+      </div>
+      <p class="hint">PC: ← → / A D　／　スマホ: 画面下の左右ボタン</p>
+    </section>
+
+    <section class="panel result-panel" id="resultPanel" hidden>
+      <p class="result-kicker" id="resultKicker">結果</p>
+      <h2 class="result-title" id="resultTitle">ヒット…</h2>
+      <p class="result-line" id="resultLine"></p>
+      <dl class="stats">
+        <div>
+          <dt>生存</dt>
+          <dd><span id="statTime">0.0</span>秒</dd>
+        </div>
+        <div>
+          <dt>回避数</dt>
+          <dd id="statDodged">0</dd>
+        </div>
+      </dl>
+      <p class="unlock-note" id="unlockNote" hidden>ブラックモード解放。催促がエスカレートします。</p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btnRetry">もう一回</button>
+        <button type="button" class="btn ghost" id="btnTitle">タイトルへ</button>
+        <button type="button" class="btn danger" id="btnBlackFromResult" hidden>ブラックへ</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/game.js"></script>
+</body>
+</html>
